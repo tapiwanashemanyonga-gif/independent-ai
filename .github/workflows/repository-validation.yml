@@ -1,0 +1,48 @@
+name: Repository validation
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+
+permissions:
+  contents: read
+
+jobs:
+  project-foundation:
+    name: Validate project foundation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify required project documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          required_files=(
+            README.md
+            CONTRIBUTING.md
+            .gitignore
+            docs/architecture.md
+            docs/model-selection.md
+            docs/security.md
+          )
+          for file in "${required_files[@]}"; do
+            test -s "$file" || {
+              echo "::error::Missing or empty required file: $file"
+              exit 1
+            }
+            echo "OK: $file"
+          done
+
+      - name: Check for accidentally committed model weights
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -E '\.(gguf|safetensors|onnx|tflite|pt|pth)$'; then
+            echo "::error::Model binaries must not be committed to this source repository."
+            exit 1
+          fi
+          echo "OK: no tracked model-weight files found."
