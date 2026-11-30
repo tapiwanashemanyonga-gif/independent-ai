@@ -1,0 +1,47 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+captures/
+
+# Node / web
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.log
+
+# Python tooling (if later introduced)
+__pycache__/
+.venv/
+.pytest_cache/
+
+# Model weights and datasets: keep large/private assets out of Git
+*.gguf
+*.safetensors
+*.onnx
+*.tflite
+*.pt
+*.pth
+*.bin
+models/
+datasets/
