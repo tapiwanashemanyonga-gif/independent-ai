@@ -5,7 +5,7 @@ import org.junit.Test
 
 class ProjectFoundationTest {
     @Test
-    fun initialVersionIsOne() {
-        assertEquals(1, 1)
+    fun applicationHasExpectedProductName() {
+        assertEquals("Independent AI", AppIdentity.NAME)
     }
 }
